@@ -15,11 +15,6 @@ const router = express.Router();
  * @body {string} password
  */
 router.post("/login", authController.login);
-
-/**
- * TODO: Register
- * @route POST /api/auth/register
- * router.post('/register', authController.register);
- */
+router.post("/register", authController.register);
 
 module.exports = router;

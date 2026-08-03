@@ -54,6 +54,25 @@ const authController = {
    *
    * Jangan lupa daftarkan route-nya di `routes/auth.routes.js`.
    */
+
+  register(res, req) {
+    const {name, email, password} = req.body;
+    if (!name || !email || !password){
+      return res.status(400).json(sendError(res,400,'Email dan Password Wajib diisi'));
+    }
+    const existingUser = User.findByEmail(email);
+    if (existingUser){
+      return res.status(400).json(sendError(res,400,'Email sudah terdaftar'));
+    }
+     
+    const user = User.create({
+      name,
+      email,
+      password,
+    });
+    return res.status(201).json(sendSuccess(res,201,'Register berhasil',user));
+  } 
 };
+
 
 module.exports = authController;
